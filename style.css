@@ -1,0 +1,179 @@
+/*
+    Aesthetic: Monochrome Pastel Tech
+    This CSS uses a soft, light color palette with a circuit board background
+    and subtle animations to give the site a professional, technical feel.
+*/
+
+/* Define a light, pastel color palette with a monochrome feel */
+:root {
+    --bg-color: #e6efff;        /* Very light pastel blue */
+    --card-bg: #ffffff;         /* Pure white for containers */
+    --primary-color: #465775;   /* Dark blue-gray for headings and text */
+    --secondary-color: #adc1e2; /* Light pastel blue for accents and highlights */
+    --link-color: #6a8dbe;      /* Medium blue for links */
+}
+
+/* Basic styling for the entire website */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Circuit board background design */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g fill="none" stroke="%23adc1e2" stroke-width="1.5"><path d="M 0,25 C 25,25 25,75 50,75 S 75,25 100,25" /><path d="M 0,50 C 25,50 25,100 50,100 S 75,50 100,50" /><path d="M 0,75 C 25,75 25,25 50,25 S 75,75 100,75" /></g></svg>');
+    background-size: 200px 200px;
+    opacity: 0.3;
+    z-index: -1;
+    animation: move-bg 30s linear infinite;
+}
+
+@keyframes move-bg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 200px 200px;
+    }
+}
+
+/* Container for main content */
+.container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--secondary-color);
+    animation: glow-border 2s infinite alternate;
+}
+
+@keyframes glow-border {
+    from {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 10px var(--secondary-color);
+    }
+    to {
+        border-color: #7994b9;
+        box-shadow: 0 0 20px #7994b9;
+    }
+}
+
+/* Header and Navigation Bar */
+header {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 15px 0;
+    text-align: center;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav li {
+    margin: 0 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s ease-in-out;
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* Page Headers */
+h1, h2, h3 {
+    color: var(--primary-color);
+    text-align: center;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+/* Image styling with animations */
+.photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    border: 4px solid var(--secondary-color);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.photo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px var(--secondary-color);
+}
+
+.img-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    justify-items: center;
+}
+
+.img-gallery img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, border-radius 0.3s ease;
+}
+
+.img-gallery img:hover {
+    transform: scale(1.05) rotate(2deg);
+    border-radius: 50%;
+}
+
+/* Lists for skills, hobbies, etc. */
+ul.fancy-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul.fancy-list li {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    margin: 10px 0;
+    padding: 15px;
+    border-left: 5px solid var(--primary-color);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+ul.fancy-list li:hover {
+    background-color: #d0e4f8;
+    transform: translateX(10px);
+}
